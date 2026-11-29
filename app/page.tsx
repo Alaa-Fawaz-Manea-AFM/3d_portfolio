@@ -1,22 +1,21 @@
 import { About, Contact, Hero, Navbar, Stars, Tech, Works } from "@/components";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
-const HomePage = async () => (
-  <>
-    <div className="relative z-0 max-w-screen-max mx-auto">
+const HomePage = () => {
+  return (
+    <div className="relative z-0 min-h-screen w-full max-w-screen-max mx-auto overflow-x-clip">
       <Navbar />
-      <Hero />
-      <About />
-      <Tech />
-      <Works />
-      <div className="relative z-0 ">
-        <Contact />
-        <Stars />
-      </div>
+      <main id="main-content" className="relative z-0">
+        <Hero />
+        <About />
+        <Tech />
+        <Works />
+        <section id="contact" className="relative z-0 w-full py-12">
+          <Contact />
+          <Stars />
+        </section>
+      </main>
     </div>
-    <ToastContainer />
-  </>
-);
+  );
+};
 
 export default HomePage;

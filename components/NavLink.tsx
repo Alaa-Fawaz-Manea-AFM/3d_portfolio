@@ -1,16 +1,35 @@
 import { navLinks } from "@/constant";
 
-const NavLink = () => (
-  <ul className="flex flex-col sm:flex-row items-center gap-10 text-secondary">
-    {navLinks.map((link) => (
-      <li
-        key={link.id}
-        className="text-secondary hover:text-white text-[18px] font-medium cursor-pointer"
-      >
-        <a href={link.id}>{link.title}</a>
-      </li>
-    ))}
-  </ul>
-);
+interface NavLinkProps {
+  onSelect?: () => void;
+  className?: string;
+}
+
+const formatHref = (id: string) => {
+  if (id.startsWith("#") || id.startsWith("/")) {
+    return id;
+  }
+  return `#${id}`;
+};
+
+const NavLink = ({ onSelect, className = "" }: NavLinkProps) => {
+  return (
+    <ul
+      className={`flex flex-col sm:flex-row items-center gap-6 sm:gap-10 text-secondary ${className}`}
+    >
+      {navLinks.map((link) => (
+        <li key={link.id}>
+          <a
+            href={formatHref(link.id)}
+            onClick={onSelect}
+            className="text-secondary hover:text-white focus:text-white text-[17px] sm:text-[18px] font-medium transition-colors duration-300 relative py-1 hover:underline hover:decoration-neon-purple hover:underline-offset-8 focus:outline-none"
+          >
+            {link.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 export default NavLink;

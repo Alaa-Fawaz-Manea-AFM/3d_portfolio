@@ -4,9 +4,9 @@ import { Html, useProgress } from "@react-three/drei";
 
 const Loader = () => {
   const { progress } = useProgress();
-
+  if (!progress) return;
   return (
-    <Html>
+    <Html center>
       <p
         style={{
           fontSize: 14,

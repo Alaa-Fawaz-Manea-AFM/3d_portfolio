@@ -10,7 +10,7 @@ export type IServices = {
 
 export type IProjects = {
   name: string;
-  description: string;
+  description: string[];
   tags: {
     name: string;
     color: string;

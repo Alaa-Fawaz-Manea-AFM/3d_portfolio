@@ -1,11 +1,13 @@
 "use client";
+
 import { fadeIn, textVariant } from "@/constant/motion";
 import { github, Link_ico } from "@/public/assets";
 import { motion } from "framer-motion";
 import { projects } from "@/constant";
 import { IProjects } from "@/types";
-import { Tilt } from "react-tilt";
+import Tilt from "react-parallax-tilt";
 import Image from "next/image";
+import SectionHeader from "./SectionHeader";
 
 type Work = IProjects & {
   index: number;
@@ -19,107 +21,169 @@ const WorkCard = ({
   description,
   source_web_link,
   source_github_link,
-}: Work) => (
-  <motion.div
-    variants={fadeIn("", "spring", index * 0.5, 1.2)}
-    initial="hidden"
-    whileInView="show"
-    viewport={{ once: true, amount: 0.25 }}
-    className="rounded-2xl bg-tertiary mx-auto w-11/12 sm:w-full sm:mx-0"
-  >
-    <Tilt
-      option={{
-        speed: 450,
-        scale: 1,
-        max: 45,
-      }}
+}: Work) => {
+  const imageSrc = typeof image === "string" ? image : image.src;
+  const summary = description[0] ?? "";
+  const specs = description.slice(1);
+
+  return (
+    <motion.div
+      variants={fadeIn("up", "spring", index * 0.15, 0.9)}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: "some" }}
+      className="group rounded-2xl bg-tertiary w-full flex flex-col h-full min-w-0"
     >
-      <div className="relative w-full h-[230px]">
-        <Image
-          fill
-          src={image.src}
-          alt={name}
-          className="w-full h-60 rounded-t-3xl object-cover "
-        />
+      <Tilt
+        scale={1.02}
+        transitionSpeed={250}
+        tiltMaxAngleX={10}
+        tiltMaxAngleY={10}
+        className="w-full h-full flex flex-col flex-1"
+      >
+        <article className="w-full h-full rounded-2xl border border-white/10 group-hover:border-neon-purple transition-all duration-500 ease-out hover:shadow-[0_0_24px_rgba(145,94,255,0.3)] overflow-hidden pb-5 sm:pb-6 flex flex-col justify-between flex-1 bg-tertiary">
+          <div>
+            <div className="relative w-full h-48 sm:h-52 md:h-56 overflow-hidden rounded-t-2xl">
+              <Image
+                fill
+                src={imageSrc}
+                alt={name}
+                priority={index < 2}
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
 
-        <div className="absolute right-0 top-0">
-          <div
-            className="w-10 h-10 rounded-full black-gradient p-2 cursor-pointer m-3"
-            onClick={() => window.open(source_github_link, "_blank")}
-          >
-            <Image
-              src={github}
-              alt="github"
-              className="w-1/1 h-1/1 object-contain"
-            />
+              <div className="absolute right-3 top-3 flex flex-col gap-2 z-20">
+                {source_github_link && (
+                  <a
+                    href={source_github_link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${name} source code on GitHub`}
+                    className="w-9 h-9 rounded-full black-gradient p-2 flex items-center justify-center hover:scale-110 transition-transform shadow-lg border border-white/15 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  >
+                    <Image
+                      src={github}
+                      alt=""
+                      aria-hidden="true"
+                      width={20}
+                      height={20}
+                      className="object-contain"
+                    />
+                  </a>
+                )}
+
+                {source_web_link && (
+                  <a
+                    href={source_web_link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${name} live demo`}
+                    className="w-9 h-9 rounded-full black-gradient p-2 flex items-center justify-center hover:scale-110 transition-transform shadow-lg border border-white/15 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  >
+                    <Image
+                      src={Link_ico}
+                      alt=""
+                      aria-hidden="true"
+                      width={18}
+                      height={18}
+                      className="object-contain"
+                    />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4 sm:mt-5 px-4 sm:px-5">
+              <h3 className="font-bold text-[18px] sm:text-[20px] text-white tracking-tight group-hover:text-neon-purple transition-colors duration-300 line-clamp-1">
+                {name}
+              </h3>
+
+              {summary && (
+                <p className="text-[#dfd9ff] mt-2 text-[13px] leading-relaxed line-clamp-2">
+                  {summary}
+                </p>
+              )}
+
+              {specs.length > 0 && (
+                <div className="mt-3.5 sm:mt-4 pt-3 border-t border-white/10">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-400 mb-2">
+                    Key Specs &amp; Architecture
+                  </p>
+                  <ul className="flex flex-col gap-1.5">
+                    {specs.map((spec, i) => (
+                      <li
+                        key={`${name}-spec-${i}`}
+                        className="text-[#cfc8f5] text-[12px] leading-snug flex items-start gap-2"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-purple"
+                        />
+                        <span>{spec}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
-          <div
-            className="w-10 h-10 rounded-full black-gradient p-2 cursor-pointer m-3"
-            onClick={() => window.open(source_web_link, "_blank")}
-          >
-            <Image
-              src={Link_ico}
-              alt="Link_ico"
-              className="w-1/1 h-1/1 object-contain"
-            />
 
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-4 sm:mt-5 px-4 sm:px-5 pt-2">
+            {tags.map((tag) => (
+              <span
+                key={tag.name}
+                className={`${tag.color} text-[11px] sm:text-[12px] font-medium font-mono px-2.5 py-1 rounded-md bg-white/5 border border-white/10`}
+              >
+                #{tag.name}
+              </span>
+            ))}
           </div>
-        </div>
-      </div>
+        </article>
+      </Tilt>
+    </motion.div>
+  );
+};
 
-      <div className="mt-5 px-3">
-        <h2 className="font-bold text-[24px]">{name}</h2>
-        <p className="text-secondary mt-2 text-[14px]">{description}</p>
-      </div>
+const Works = () => {
+  return (
+    <section
+      id="work"
+      aria-label="Projects"
+      className="px-5 sm:px-10 lg:px-16 py-10 sm:py-16 max-w-7xl mx-auto"
+    >
+      <motion.div
+        variants={textVariant()}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: "some" }}
+        className="pt-2 sm:pt-4"
+      >
+        <SectionHeader subText="My Work" mainText="Projects" />
+      </motion.div>
 
-      <div className="flex flex-wrap gap-2 mt-5 px-3">
-        {tags.map((tag) => (
-          <p key={tag.name} className={`${tag.color} text-[14px]`}>
-            #{tag.name}
-          </p>
+      <motion.p
+        variants={fadeIn("right", "tween", 0.1, 1)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: "some" }}
+        className="text-secondary mt-3 max-w-3xl text-[15px] sm:text-[16px] lg:text-[17px] leading-7 sm:leading-8"
+      >
+        A selection of full-stack web and mobile projects highlighting system
+        structure, API and database modeling, real-time capabilities, and
+        responsive interfaces. Each project card outlines its core purpose, key
+        technical specifications, and available{" "}
+        <span className="text-cyan-400 font-medium">repository</span> and{" "}
+        <span className="text-neon-purple font-medium">live demo</span> links.
+      </motion.p>
+
+      <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+        {projects.map((project, i) => (
+          <WorkCard key={project.name ?? i} index={i} {...project} />
         ))}
       </div>
-    </Tilt>
-  </motion.div>
-);
-
-const Works = () => (
-  <div className="sm:px-16 px-6 sm:py-16 py-10" id="work">
-    <motion.div
-      variants={textVariant()}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
-      className="pt-8"
-    >
-      <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
-        MY WORK
-      </p>
-      <h3 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px]">
-        Projects.
-      </h3>
-    </motion.div>
-
-    <motion.p
-      variants={fadeIn("right", "", 0.1, 1)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
-      className="text-secondary mt-3 max-w-3xl text-[17px] leading-[30px] "
-    >
-      Following projects showcases my skills and experience through real-world
-      examples of my work. Each project is briefly described with links to code
-      repositories and live demos in it. It reflects my ability to solve complex
-      problems, work with different technologies, and manage projects
-      effectively.
-    </motion.p>
-
-    <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {projects.map((project, i) => (
-        <WorkCard index={i} key={i} {...project} />
-      ))}
-    </div>
-  </div>
-);
+    </section>
+  );
+};
 
 export default Works;

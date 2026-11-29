@@ -2,24 +2,36 @@ import { logo } from "@/public/assets";
 import { NavLink, ToggleNav } from ".";
 import Image from "next/image";
 
-const Navbar = () => (
-  <nav className="sm:px-16 px-6 bg-primary flex fixed top-0 z-20 justify-between items-center gap-2 w-full max-w-screen-max h-20">
-    <a href="#" className="flex justify-between gap-2 items-center">
-      <Image
-        src={logo}
-        alt="logo"
-        width={36}
-        height={36}
-        className="object-contain"
-      />
-      <h1>ALaa Fawaz</h1>
-    </a>
-    <div className="sm:flex hidden">
-      <NavLink />
-    </div>
+const Navbar = () => {
+  return (
+    <header className="sticky top-0 z-20 w-full bg-primary/95 backdrop-blur-sm">
+      <nav
+        aria-label="Primary navigation"
+        className="max-w-screen-max mx-auto h-20 px-6 sm:px-16 flex items-center justify-between gap-4"
+      >
+        <a
+          href="/"
+          className="flex items-center gap-2.5 text-white font-bold text-lg tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-md"
+        >
+          <Image
+            src={logo}
+            alt="Alaa Fawaz logo"
+            width={36}
+            height={36}
+            className="object-contain"
+            priority
+          />
+          <span>Alaa Fawaz</span>
+        </a>
 
-    <ToggleNav />
-  </nav>
-);
+        <div className="hidden sm:flex items-center">
+          <NavLink />
+        </div>
+
+        <ToggleNav />
+      </nav>
+    </header>
+  );
+};
 
 export default Navbar;
