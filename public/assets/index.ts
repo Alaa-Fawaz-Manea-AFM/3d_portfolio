@@ -11,8 +11,8 @@ export { default as Loader_Icon } from "./loader.svg";
 
 export { default as A_F_M_1 } from "./A_F_M_1.jpg";
 
-export { default as Foode } from "./Foode.png";
-export { default as Home_Netflix } from "./Home_Netflix.png";
+export { default as Foode } from "./Foode.jpg";
+export { default as Home_Netflix } from "./Home_Netflix.jpg";
 export { default as Center_Masr_img } from "./Center_Masr_img.png";
 export { default as Home_e_commerce } from "./Home_e_commerce.png";
 export { default as Home_social_Media } from "./Home_social_Media.png";
