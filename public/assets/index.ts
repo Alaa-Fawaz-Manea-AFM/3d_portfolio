@@ -35,7 +35,7 @@ export { default as html } from "./tech/html-5.svg";
 export { default as redux } from "./tech/redux.svg";
 export { default as Nodejs } from "./tech/nodejs.svg";
 export { default as javascript } from "./tech/javascript.svg";
-export { default as TypeScript } from "./tech/typescript.svg";
+export { default as TypeScript } from "./tech/Typescript.svg";
 export { default as Mongoose } from "./tech/mongoose.png";
 export { default as tailwindcss } from "./tech/tailwindcss-icon-svgrepo-com.svg";
 
